@@ -236,8 +236,6 @@ function invalidValue(options: DecodeOptions, path: string, description: string)
     severity: "error",
     span: options.span,
   });
-
-  return undefined;
 }
 
 function addParserFailure(options: DecodeOptions, cause: unknown): void {

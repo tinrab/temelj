@@ -40,7 +40,7 @@
     "@types/node": "26.6.6",
     "lru-cache": "^11.5.3",
     "mnemonist": "^0.40.8",
-    "quick-lru": "^7.3.0",
+    "quick-lru": "^8.0.0",
     "shx": "^0.4.0",
     "tinybench": "^6.2.3",
     "tsdown": "^0.23.7",

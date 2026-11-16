@@ -1,6 +1,8 @@
 /* oxlint-disable anti-slop/no-shape-in-symbol-names -- `WaveShaper` is the Web Audio API name (`WaveShaperNode`, `BaseAudioContext.createWaveShaper()`). */
 import { vi, type Mock } from "vitest";
 
+import type { MediaStreamTrackAudioSourceNode } from "../src/native.ts";
+
 import { AudioContextFacade, OnlineAudioContextFacade } from "../src/context/facade.ts";
 
 type Connect = (destination: AudioNode | AudioParam, output?: number, input?: number) => AudioNode;

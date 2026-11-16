@@ -1,18 +1,20 @@
 /* oxlint-disable anti-slop/no-shape-in-symbol-names -- `WaveShaper` is the Web Audio API name (`WaveShaperNode`, `BaseAudioContext.createWaveShaper()`). */
 import { AudioRangeError, AudioUnsupportedError } from "./errors.ts";
 
-// `MediaStreamTrackAudioSourceNode` exists in Firefox 158 but not Chromium 155, and lib.dom does not declare it.
-declare global {
-  interface BaseAudioContext {
-    createMediaStreamTrackSource?(
-      mediaStreamTrack: MediaStreamTrack,
-    ): MediaStreamTrackAudioSourceNode;
-  }
-
-  interface MediaStreamTrackAudioSourceNode extends AudioNode {
-    readonly mediaStreamTrack: MediaStreamTrack;
-  }
+// `MediaStreamTrackAudioSourceNode` exists in Firefox 158 but not Chromium 155, and lib.dom does not
+// declare it. JSR rejects `declare global`, so the types are declared here instead of augmenting lib.dom.
+export interface MediaStreamTrackAudioSourceNode extends AudioNode {
+  readonly mediaStreamTrack: MediaStreamTrack;
 }
+
+/**
+ * Audio context that may implement `createMediaStreamTrackSource()`.
+ */
+export type MediaStreamTrackSourceContext = BaseAudioContext & {
+  createMediaStreamTrackSource?(
+    mediaStreamTrack: MediaStreamTrack,
+  ): MediaStreamTrackAudioSourceNode;
+};
 
 /*
  * Single construction layer for native Web Audio nodes.
@@ -350,11 +352,13 @@ export function createMediaStreamTrackSourceNode(
   context: AudioContext,
   mediaStreamTrack: MediaStreamTrack,
 ): MediaStreamTrackAudioSourceNode {
-  if (context.createMediaStreamTrackSource === undefined) {
+  const trackSourceContext: MediaStreamTrackSourceContext = context;
+
+  if (trackSourceContext.createMediaStreamTrackSource === undefined) {
     AudioUnsupportedError.missingApi("MediaStreamTrackAudioSourceNode");
   }
 
-  return context.createMediaStreamTrackSource(mediaStreamTrack);
+  return trackSourceContext.createMediaStreamTrackSource(mediaStreamTrack);
 }
 
 /**
