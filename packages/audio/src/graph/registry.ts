@@ -1,6 +1,7 @@
 /* oxlint-disable anti-slop/no-shape-in-symbol-names -- `WaveShaper` is the Web Audio API name (`WaveShaperNode`, `BaseAudioContext.createWaveShaper()`). */
 import { isNumber, isPlainObject } from "@temelj/value";
 
+import type { MediaStreamTrackAudioSourceNode } from "../native.ts";
 import type {
   BlueprintParts,
   AnalyserBlueprint,

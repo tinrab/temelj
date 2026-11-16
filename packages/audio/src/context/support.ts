@@ -70,7 +70,10 @@ export function getAudioContextCapabilities(context?: AudioContextLike): AudioCo
       nativeContext !== undefined &&
       "createMediaStreamSource" in nativeContext &&
       isFunction(nativeContext.createMediaStreamSource),
-    mediaStreamTrackSource: nativeContext?.createMediaStreamTrackSource instanceof Function,
+    mediaStreamTrackSource:
+      nativeContext !== undefined &&
+      "createMediaStreamTrackSource" in nativeContext &&
+      isFunction(nativeContext.createMediaStreamTrackSource),
     outputDeviceSelection: isAudioOutputSelectionSupported(),
     outputSink: isAudioContextSinkSupported(context),
     offlineAudioContext: isOfflineAudioContextSupported(),

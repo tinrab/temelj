@@ -4,7 +4,7 @@
   "exports": "./src/mod.ts",
   "license": "MIT",
   "imports": {
-    "@temelj/standard-schema": "jsr:@temelj/standard-schema@^0.1.0",
+    "@temelj/standard-schema": "jsr:@temelj/standard-schema@^0.2.0",
     "@temelj/value": "jsr:@temelj/value@^0.15.0",
     "@temelj/string": "jsr:@temelj/string@^0.15.0"
   },

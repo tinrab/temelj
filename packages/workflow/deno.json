@@ -22,12 +22,12 @@
     "@temelj/log": "jsr:@temelj/log@^0.2.0",
     "@temelj/storage": "jsr:@temelj/storage@^0.5.0",
     "@temelj/value": "jsr:@temelj/value@^0.15.0",
-    "@temelj/string": "jsr:@temelj/string@^0.14.0",
-    "@opentelemetry/api": "npm:@opentelemetry/api@^1.9.1",
-    "oxc-parser": "npm:oxc-parser@0.154.0",
-    "temporal-polyfill": "npm:temporal-polyfill@^1.0.6",
-    "unplugin": "npm:unplugin@^3.4.0",
-    "@cloudflare/workers-types": "npm:@cloudflare/workers-types@5.20261014.1"
+    "@temelj/string": "jsr:@temelj/string@^0.15.0",
+    "@opentelemetry/api": "npm:@opentelemetry/api@^1.10.0",
+    "oxc-parser": "npm:oxc-parser@0.158.0",
+    "temporal-polyfill": "npm:temporal-polyfill@^1.0.8",
+    "unplugin": "npm:unplugin@^3.7.0",
+    "@cloudflare/workers-types": "npm:@cloudflare/workers-types@5.20261116.1"
   },
   "publish": {
     "include": ["src/**/*.ts", "README.md"],

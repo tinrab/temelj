@@ -5,7 +5,7 @@
   "license": "MIT",
   "imports": {
     "@temelj/result": "jsr:@temelj/result@^0.13.0",
-    "@temelj/standard-schema": "jsr:@temelj/standard-schema@^0.1.0"
+    "@temelj/standard-schema": "jsr:@temelj/standard-schema@^0.2.0"
   },
   "publish": {
     "include": ["src/**/*.ts", "README.md"],
