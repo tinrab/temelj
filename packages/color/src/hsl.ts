@@ -40,7 +40,7 @@ export function isValidHsl(color: HslColor): boolean {
  */
 export function normalizeHsl(color: HslColor): HslColor {
   return {
-    hue: color.hue % 360,
+    hue: normalizeHue(color.hue),
     saturation: color.saturation < 0 ? 0 : color.saturation > 1 ? 1 : color.saturation,
     lightness: color.lightness < 0 ? 0 : color.lightness > 1 ? 1 : color.lightness,
     alpha:
@@ -163,7 +163,7 @@ export function rgbToHsl(color: Color): HslColor {
         break;
     }
 
-    h /= 6;
+    h *= 60;
   }
 
   return fromHsl(h, s, l, color.alpha);
@@ -176,11 +176,9 @@ export function rgbToHsl(color: Color): HslColor {
  * @returns A CSS color string.
  */
 export function toHslString(color: HslColor): string {
-  const h = color.hue % 360;
-  const s = color.saturation < 0 ? 0 : color.saturation > 1 ? 1 : color.saturation;
-  const l = color.lightness < 0 ? 0 : color.lightness > 1 ? 1 : color.lightness;
+  const c = normalizeHsl(color);
 
-  return `hsl(${h}, ${s * 100}%, ${l * 100}%)`;
+  return `hsl(${c.hue}, ${c.saturation * 100}%, ${c.lightness * 100}%)`;
 }
 
 /**
@@ -198,36 +196,19 @@ export function toHslaString(color: HslColor): string {
 /**
  * Interpolates between two HSL colors.
  *
+ * The hue travels along the shorter arc of the color wheel, so interpolating
+ * from 350 to 10 passes through 0 instead of 180.
+ *
  * @param a The first color.
  * @param b The second color.
  * @param t The interpolation factor.
  */
 export function lerpHsl(a: HslColor, b: HslColor, t: number): HslColor {
-  let d = b.hue - a.hue;
-  let ah = a.hue;
-  let bh = b.hue;
-
-  if (a.hue > bh) {
-    const ht = bh;
-    bh = ah;
-    ah = ht;
-    d = -d;
-    t = 1 - t;
-  }
-
-  let h = 0;
-
-  if (d > 0.5) {
-    ah = ah + 1;
-    h = (ah + t * (bh - ah)) % 1;
-  }
-
-  if (d <= 0.5) {
-    h = ah + t * d;
-  }
+  // Signed hue difference in [-180, 180).
+  const d = normalizeHue(b.hue - a.hue + 180) - 180;
 
   return {
-    hue: h,
+    hue: normalizeHue(a.hue + t * d),
     saturation: a.saturation + t * (b.saturation - a.saturation),
     lightness: a.lightness + t * (b.lightness - a.lightness),
     alpha:
@@ -235,4 +216,9 @@ export function lerpHsl(a: HslColor, b: HslColor, t: number): HslColor {
         ? a.alpha + (b.alpha - a.alpha) * t
         : undefined,
   };
+}
+
+/** Wraps a hue in degrees into [0, 360). */
+function normalizeHue(hue: number): number {
+  return ((hue % 360) + 360) % 360;
 }

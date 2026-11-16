@@ -1,9 +1,11 @@
 import type { Color } from "./rgb";
 
-const COLOR_HEX_REGEX: RegExp = /^#?([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+const COLOR_HEX_REGEX: RegExp = /^#?([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
 /**
  * Parses a hex color string.
+ *
+ * Accepts `rgb`, `rgba`, `rrggbb` and `rrggbbaa` digits, with or without a leading `#`.
  *
  * @param value The hex color string.
  * @returns The parsed color or undefined if the hex color string is invalid.
@@ -15,7 +17,7 @@ export function parseHex(value: string): Color | undefined {
 
   let hex = value.replace("#", "");
 
-  if (hex.length === 3) {
+  if (hex.length === 3 || hex.length === 4) {
     hex = hex
       .split("")
       .map((char) => char + char)

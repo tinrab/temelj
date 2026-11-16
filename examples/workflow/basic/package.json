@@ -19,7 +19,6 @@
     "@opentelemetry/sdk-logs": "^3.1.1",
     "@opentelemetry/sdk-metrics": "^3.1.1",
     "@opentelemetry/sdk-node": "^0.300.0",
-    "@opentelemetry/sdk-trace-base": "^2.12.0",
     "@opentelemetry/semantic-conventions": "^1.45.0",
     "@temelj/log": "workspace:*",
     "@temelj/workflow": "workspace:*"

@@ -1,6 +1,6 @@
 {
   "name": "@tinrab/temelj",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "exports": {
     "./async": "./src/async/mod.ts",
     "./color": "./src/color/mod.ts",
@@ -18,7 +18,7 @@
   "license": "MIT",
   "imports": {
     "@temelj/async": "jsr:@temelj/async@^0.13.0",
-    "@temelj/color": "jsr:@temelj/color@^0.13.0",
+    "@temelj/color": "jsr:@temelj/color@^0.14.0",
     "@temelj/event": "jsr:@temelj/event@^0.1.0",
     "@temelj/env": "jsr:@temelj/env@^0.2.0",
     "@temelj/handlebars": "jsr:@temelj/handlebars@^0.13.0",
