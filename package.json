@@ -22,13 +22,12 @@
     "@types/node": "26.6.6",
     "oxfmt": "^0.75.0",
     "oxlint": "1.90.0",
-    "oxlint-tsgolint": "^7.0.2005",
-    "shx": "^0.4.0",
+    "oxlint-tsgolint": "^7.0.2007",
     "tsx": "^4.23.15",
-    "turbo": "^2.11.10",
+    "turbo": "^2.11.11",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5",
+    "vite": "^8.3.8",
     "vitest": "^5.1.0"
   },
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.18.0"
 }

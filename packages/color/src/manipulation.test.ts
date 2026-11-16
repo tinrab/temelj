@@ -35,6 +35,14 @@ describe("manipulation", () => {
     expect(saturated.blue).toBeLessThan(128);
   });
 
+  it("should keep the hue of non-red colors", () => {
+    const blue = fromRgb(0, 0, 255);
+    expect(lighten(blue, 0.1)).toEqual(fromRgb(51, 51, 255));
+    expect(darken(blue, 0.1)).toEqual(fromRgb(0, 0, 204));
+    expect(desaturate(blue, 0.2)).toEqual(fromRgb(25, 25, 230));
+    expect(saturate(fromRgb(64, 128, 64), 1)).toEqual(fromRgb(0, 192, 0));
+  });
+
   it("should desaturate colors", () => {
     const red = fromRgb(255, 0, 0);
     const desaturated = desaturate(red, 0.5);

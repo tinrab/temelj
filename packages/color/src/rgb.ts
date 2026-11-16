@@ -42,10 +42,14 @@ export function isValidRgb(color: Color): boolean {
 // export function isValidHsl(color: HslColor)
 
 const COLOR_RGB_REGEX =
-  /^rgba?\(\s*(\d{1,3}|(\d{1,3}%))\s*,\s*(\d{1,3}|(\d{1,3}%))\s*,\s*(\d{1,3}|(\d{1,3}%))\s*(,\s*(0|1|0?\.\d+|1?\.\d+%))?\s*\)$/;
+  /^(rgba?)\(\s*(\d{1,3}%?)\s*,\s*(\d{1,3}%?)\s*,\s*(\d{1,3}%?)\s*(?:,\s*(\d*\.?\d+%?)\s*)?\)$/;
 
 /**
  * Parses a RGB color string.
+ *
+ * Channels are integers in [0, 255] or percentages in [0%, 100%], and all three must use the
+ * same form. Alpha is a number in [0, 1] or a percentage, and is required for `rgba()` and
+ * rejected for `rgb()`.
  *
  * @param value The RGB color string.
  * @returns The parsed color or undefined if the RGB color string is invalid.
@@ -53,25 +57,24 @@ const COLOR_RGB_REGEX =
 export function parseRgb(value: string): Color | undefined {
   const match = value.match(COLOR_RGB_REGEX);
 
-  if (!match || match.length < 9) {
+  if (match === null) {
     return undefined;
   }
 
-  const red = Number.parseInt(match[1], 10);
-  const green = Number.parseInt(match[3], 10);
-  const blue = Number.parseInt(match[5], 10);
+  const [, functionName, redValue, greenValue, blueValue, alphaValue] = match;
+  const channels = [redValue, greenValue, blueValue];
+  const percentChannels = channels.filter((channel) => channel.endsWith("%")).length;
 
-  let alpha: number | undefined;
-
-  if (match[0].startsWith("rgba")) {
-    if (match[8] !== undefined) {
-      alpha = Number.parseFloat(match[8]);
-    } else {
-      return undefined;
-    }
-  } else if (match[8] !== undefined) {
+  if (percentChannels !== 0 && percentChannels !== channels.length) {
     return undefined;
   }
+
+  if ((functionName === "rgba") !== (alphaValue !== undefined)) {
+    return undefined;
+  }
+
+  const [red, green, blue] = channels.map(parseRgbChannel);
+  const alpha = alphaValue === undefined ? undefined : parseAlpha(alphaValue);
 
   const color = fromRgb(red, green, blue, alpha);
 
@@ -80,6 +83,24 @@ export function parseRgb(value: string): Color | undefined {
   }
 
   return color;
+}
+
+/** Parses an `rgb()` channel, scaling a percentage from [0%, 100%] to [0, 255]. */
+function parseRgbChannel(value: string): number {
+  if (value.endsWith("%")) {
+    return Math.round((Number.parseInt(value, 10) / 100) * 255);
+  }
+
+  return Number.parseInt(value, 10);
+}
+
+/** Parses an `rgba()` alpha value, scaling a percentage from [0%, 100%] to [0, 1]. */
+function parseAlpha(value: string): number {
+  if (value.endsWith("%")) {
+    return Number.parseFloat(value) / 100;
+  }
+
+  return Number.parseFloat(value);
 }
 
 /**

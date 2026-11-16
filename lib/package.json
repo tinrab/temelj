@@ -1,6 +1,6 @@
 {
   "name": "@tinrab/temelj",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "description": "A core library for TypeScript.",
   "license": "MIT",
   "repository": {
@@ -79,7 +79,7 @@
   "devDependencies": {
     "@types/node": "26.6.6",
     "shx": "^0.4.0",
-    "tsdown": "^0.23.4",
+    "tsdown": "^0.23.7",
     "typescript": "^7.0.2"
   }
 }
