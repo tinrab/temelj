@@ -1,6 +1,3 @@
-import type { PluginContext as RolldownPluginContext } from "rolldown";
-import type { PluginContext as RollupPluginContext } from "rollup";
-
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createUnplugin, type UnpluginFactory, type UnpluginInstance } from "unplugin";
@@ -236,9 +233,23 @@ function transformAndStoreManifest(
   return result;
 }
 
-type ImportContext =
-  | Pick<RollupPluginContext, "resolve" | "load">
-  | Pick<RolldownPluginContext, "resolve" | "load">;
+/**
+ * The part of the Rollup, Rolldown and Vite plugin contexts used to follow relative imports.
+ * Typed structurally so it accepts contexts from whichever bundler version is installed.
+ */
+interface ImportContext {
+  resolve(
+    source: string,
+    importer?: string,
+    options?: { skipSelf?: boolean },
+  ): Promise<ImportedModule | null>;
+  load(options: { id: string }): Promise<ImportedModule>;
+}
+
+/** A module resolved or loaded through an {@link ImportContext}. */
+interface ImportedModule {
+  readonly id: string;
+}
 
 function collectRelativeImportSources(code: string, id: string): readonly string[] {
   if (!JS_TS_EXTENSION_PATTERN.test(stripQuery(id))) {
